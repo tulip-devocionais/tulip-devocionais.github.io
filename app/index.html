@@ -608,7 +608,7 @@ function renderArticle() {
       const vk = versiculoDe(d); if (!vk) return "";
       const url = linkBiblia(vk.ref);
       const ref = url ? `<a href="${url}" target="_blank" rel="noopener" title="Abrir ${esc(vk.ref)} na Bíblia (ARA, YouVersion)">${esc(vk.ref)} ↗</a>` : esc(vk.ref);
-      return `<figure class="vk"><figcaption>Versículo-chave</figcaption><blockquote>“${esc(vk.texto.trim())}”</blockquote><cite>${ref}</cite></figure>`;
+      return `<figure class="vk"><figcaption>Versículo base</figcaption><blockquote>“${esc(vk.texto.trim())}”</blockquote><cite>${ref}</cite></figure>`;
     })()}
     ${d.pontos.length ? `
     <details class="roteiro" id="roteiro">
