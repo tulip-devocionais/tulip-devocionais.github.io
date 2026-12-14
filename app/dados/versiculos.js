@@ -85,5 +85,14 @@ window.VERSICULOS = {
   "2026-02-11": { ref: "Filipenses 4.8", texto: "Finalmente, irmãos, tudo o que é verdadeiro, tudo o que é respeitável, tudo o que é justo, tudo o que é puro, tudo o que é amável, tudo o que é de boa fama, se alguma virtude há e se algum louvor existe, seja isso o que ocupe o vosso pensamento.", origem: "autor" },
   "2026-02-12": { ref: "Filipenses 4.9", texto: "O que também aprendestes, e recebestes, e ouvistes, e vistes em mim, isso praticai; e o Deus da paz será convosco.", origem: "citacao" },
   "2026-02-13": { ref: "Filipenses 4.9", texto: "O que também aprendestes, e recebestes, e ouvistes, e vistes em mim, isso praticai; e o Deus da paz será convosco.", origem: "citacao" },
-  "2026-03-03": { ref: "Filipenses 4.17", texto: "Não que eu procure o donativo, mas o que realmente me interessa é o fruto que aumente o vosso crédito.", origem: "citacao" }
+  "2026-02-23": { ref: "Filipenses 4.10", texto: "Alegrei-me, sobremaneira, no Senhor porque, agora, uma vez mais, renovastes a meu favor o vosso cuidado; o qual também já tínheis antes, mas vos faltava oportunidade.", origem: "citacao" },
+  "2026-02-24": { ref: "Filipenses 4.11", texto: "Digo isto, não por causa da pobreza, porque aprendi a viver contente em toda e qualquer situação.", origem: "citacao" },
+  "2026-02-25": { ref: "Filipenses 4.12", texto: "Tanto sei estar humilhado como também ser honrado; de tudo e em todas as circunstâncias, já tenho experiência, tanto de fartura como de fome; assim de abundância como de escassez;", origem: "citacao" },
+  "2026-02-26": { ref: "Filipenses 4.13", texto: "tudo posso naquele que me fortalece.", origem: "citacao" },
+  "2026-02-27": { ref: "Filipenses 4.13", texto: "tudo posso naquele que me fortalece.", origem: "citacao" },
+  "2026-03-02": { ref: "Filipenses 4.14", texto: "Todavia, fizestes bem, associando-vos na minha tribulação.", origem: "citacao" },
+  "2026-03-03": { ref: "Filipenses 4.17", texto: "Não que eu procure o donativo, mas o que realmente me interessa é o fruto que aumente o vosso crédito.", origem: "citacao" },
+  "2026-03-04": { ref: "Filipenses 4.18", texto: "Recebi tudo e tenho abundância; estou suprido, desde que Epafrodito me passou às mãos o que me veio de vossa parte como aroma suave, como sacrifício aceitável e aprazível a Deus.", origem: "citacao" },
+  "2026-03-05": { ref: "Filipenses 4.19-20", texto: "E o meu Deus, segundo a sua riqueza em glória, há de suprir, em Cristo Jesus, cada uma de vossas necessidades. Ora, a nosso Deus e Pai seja a glória pelos séculos dos séculos. Amém!", origem: "citacao" },
+  "2026-03-06": { ref: "Filipenses 4.21-23", texto: "Saudai cada um dos santos em Cristo Jesus. Os irmãos que se acham comigo vos saúdam. Todos os santos vos saúdam, especialmente os da casa de César. A graça do Senhor Jesus Cristo seja com o vosso espírito.", origem: "citacao" }
 };

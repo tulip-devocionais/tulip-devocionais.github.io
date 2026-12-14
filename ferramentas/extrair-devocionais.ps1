@@ -13,7 +13,7 @@
   As únicas alterações de texto são as correções aprovadas em ferramentas/errata.json.
 #>
 param(
-  [string[]]$Pdf = @((Join-Path $PSScriptRoot "..\Devocionais.pdf"), (Join-Path $PSScriptRoot "..\Devocionais em Filipenses.pdf")),
+  [string[]]$Pdf = @((Join-Path $PSScriptRoot "..\Devocionais.pdf"), (Join-Path $PSScriptRoot "..\Devocionais em Filipenses.pdf"), (Join-Path $PSScriptRoot "..\Devocionais 81 a 90.pdf")),
   [string]$Saida = (Join-Path $PSScriptRoot "..\app\dados\devocionais.js"),
   [switch]$SemErrata,
   [string]$DumpLinhas
@@ -143,6 +143,8 @@ foreach ($l in $lines) {
   if ($noCabecalho -and $t -cmatch '^Texto base:\s*(.+)$') { $cur.textoBase = Normalize $Matches[1]; $prev = $l; continue }
   if ($noCabecalho -and $t -cmatch '^Tema\s*:\s*(.+)$') { $cur.tema = Normalize $Matches[1]; $prev = $l; continue }
   if ($noCabecalho -and $t -cmatch '^Data:\s*(.+)$') { $cur.dataTexto = Normalize $Matches[1]; $cur.data = DateIso $Matches[1]; $prev = $l; continue }
+  # Crédito no rodapé ("Devocional adaptada do livro..."): vai para um campo próprio, fora do texto
+  if ($t -match '^\d?\s*(Devocional adaptada d.+)$') { $cur.nota = (Normalize $Matches[1]); continue }
   if ($t -match '^Deus te aben\S{1,2}oe!?$') { Close-Para; $cur.bencao = $t; $prev = $l; continue }
   if ($t -match '^\.?Pr\.? Eliezer$') { Close-Para; $cur.autor = ($t -replace '^\.', ''); $prev = $l; continue }
 

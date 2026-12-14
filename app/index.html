@@ -130,6 +130,7 @@
   .body p.speaking, .body h3.speaking { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 6px var(--accent-soft); }
   .assinatura { font-family: Literata, Georgia, serif; font-size: calc(var(--font-size) * .95); color: var(--muted); margin-top: 1.4em; }
   .assinatura b { display: block; color: var(--text); font-weight: 600; margin-top: 2px; }
+  .credito { font-size: 13.5px; color: var(--muted); margin: 1.2em 0 0; }
   mark { color: inherit; border-radius: 3px; padding: 1px 0; cursor: pointer; }
   mark[data-c="amarelo"] { background: var(--hl-amarelo); }
   mark[data-c="verde"] { background: var(--hl-verde); }
@@ -512,7 +513,7 @@ function linkBiblia(ref) {
 /* ---------------- Lista de dias, agrupada por pregação ---------------- */
 // Rótulo curto na lista: o primeiro tópico do dia, sem a numeração ("1.", "Em primeiro lugar,")
 function rotulo(d) {
-  const p = (d.pontos[0] || d.tema).replace(/^(\d+\s*[.º]\s*-?\s*|[A-D]\.\s*|Em (primeiro|segundo|terceiro|quarto) lugar\s*[,:]?\s*)/i, "");
+  const p = (d.pontos[0] || d.tema).replace(/^(\d+\s*[.º]\s*-?\s*|[A-D]\.\s*|[IVX]+\s*-\s*|Em (primeiro|segundo|terceiro|quarto) lugar\s*[,:]?\s*)/i, "");
   return p.charAt(0).toUpperCase() + p.slice(1);
 }
 function renderList() {
@@ -616,6 +617,7 @@ function renderArticle() {
     </details>` : ""}
     <div class="body" id="body">${renderBody(d)}</div>
     <div class="assinatura">${esc(d.bencao || "")}<b>${esc(AUTOR)}</b></div>
+    ${d.nota ? `<p class="credito">${esc(d.nota)}</p>` : ""}
     <section class="box">
       <h3>Minhas anotações</h3>
       <textarea id="note" placeholder="Escreva aqui suas reflexões sobre esta leitura…">${esc(state.notes[d.data] || "")}</textarea>

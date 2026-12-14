@@ -52,6 +52,12 @@
     { "revisao": 2, "ponto": 22, "data": "2026-02-11", "de": "[,,,]", "para": "[...]" },
     { "revisao": 2, "ponto": 22, "data": "2026-02-11", "de": "3.Tudo o que é boa fama", "para": "3.Tudo o que é de boa fama" },
     { "revisao": 2, "ponto": 10, "data": "2026-02-12", "de": "e as prática", "para": "e as pratica" },
-    { "revisao": 2, "ponto": 23, "data": "2026-02-12", "campo": "dataTexto", "de": "quinta-feira-feira", "para": "quinta-feira" }
+    { "revisao": 2, "ponto": 23, "data": "2026-02-12", "campo": "dataTexto", "de": "quinta-feira-feira", "para": "quinta-feira" },
+    { "revisao": 3, "ponto": 1, "data": "2026-02-23", "campo": "culto", "de": "2025-02-22", "para": "2026-02-22" },
+    { "revisao": 3, "ponto": 1, "data": "2026-02-24", "campo": "culto", "de": "2025-02-22", "para": "2026-02-22" },
+    { "revisao": 3, "ponto": 1, "data": "2026-02-25", "campo": "culto", "de": "2025-02-22", "para": "2026-02-22" },
+    { "revisao": 3, "ponto": 1, "data": "2026-02-26", "campo": "culto", "de": "2025-02-22", "para": "2026-02-22" },
+    { "revisao": 3, "ponto": 2, "data": "2026-03-06", "de": "comunhão dos santos1”", "para": "comunhão dos santos”" },
+    { "revisao": 3, "ponto": 3, "data": "2026-03-04", "de": "suprido”(Fp 4.18)", "para": "suprido” (Fp 4.18)" }
   ]
 }
