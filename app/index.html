@@ -952,7 +952,8 @@ async function desenharCapa(d, formato) {
   // Bloco central: Dia, tema, texto base
   const larg = w - m * 2;
   // Título = o ponto do dia (o mesmo rótulo da lista); o tema da pregação vai abaixo, menor
-  const titulo = rotulo(d);
+  // Sem a citação no fim do título (ex.: Dia 6): o versículo já aparece inteiro logo abaixo
+  const titulo = rotulo(d).replace(/\s*“[^”]*”\s*\(Fp[^)]*\)\s*$/, "");
   const temSerie = titulo.trim().toLowerCase() !== d.tema.trim().toLowerCase();
   const tema = ajustarTexto(ctx, titulo, larg, story ? 100 : 86, 50, story ? 6 : 5,
     t => `600 ${t}px Literata, Georgia, serif`);
