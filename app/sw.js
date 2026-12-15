@@ -1,10 +1,11 @@
 /* Service worker do Tulip Devocionais: guarda o app no aparelho para funcionar sem internet.
    Ao publicar uma nova versão do conteúdo ou do app, aumente VERSAO. */
-const VERSAO = "tulip-v22";
+const VERSAO = "tulip-v23";
 const FONTES = "tulip-fontes";
 const ARQUIVOS = [
   "./",
   "index.html",
+  "instalar.html",
   "dados/devocionais.js",
   "dados/apresentacao.js",
   "dados/versiculos.js",
@@ -59,7 +60,9 @@ self.addEventListener("fetch", e => {
   // Arquivos do app: responde com a cópia guardada e atualiza em segundo plano
   e.respondWith(
     caches.open(VERSAO).then(async c => {
-      const chave = req.mode === "navigate" ? "index.html" : req;
+      // Abrir o app (raiz ou index.html) usa a cópia do index.html; outras páginas, como instalar.html, a própria
+      const raiz = req.mode === "navigate" && /\/(index\.html)?$/.test(url.pathname);
+      const chave = raiz ? "index.html" : req;
       const salvo = await c.match(chave, { ignoreSearch: true });
       // "no-cache": confere com o servidor (barato, por ETag) em vez de usar a cópia de até 10 min do navegador
       const busca = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache" }) : fetch(req, { cache: "no-cache" });
