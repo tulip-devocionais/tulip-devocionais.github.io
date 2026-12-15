@@ -176,7 +176,7 @@
   .seg:last-child { margin-bottom: 0; }
   .seg button { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 0; font-size: 13px; }
   .seg button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; max-width: calc(100% - 32px); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; width: max-content; max-width: min(420px, calc(100% - 32px)); text-align: center; }
   .toast.show { opacity: 1; }
 
   /* ---------- Instalação ---------- */
@@ -193,6 +193,8 @@
   .conta-btn[hidden] { display: none; }
   .conta-btn svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
   .conta-btn span { min-width: 0; overflow-wrap: anywhere; }
+  .conta-txt { display: flex; flex-direction: column; }
+  .conta-txt small { color: var(--muted); font-size: 12.5px; font-weight: 400; margin-top: 1px; }
   .conta-caixa { width: min(460px, 100%); }
   .conta-corpo { padding: 0 18px 18px; overflow-y: auto; font-size: 15px; line-height: 1.5; }
   .conta-corpo p { margin: 0 0 12px; }
@@ -312,7 +314,7 @@
     </div>
     <button class="conta-btn" id="contaBtn" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-      <span id="contaTxt">Entrar para guardar seu progresso</span>
+      <span class="conta-txt"><span id="contaTxt">Criar conta para não perder seu progresso</span><small id="contaSub">Use em outros aparelhos e tenha uma cópia na nuvem</small></span>
     </button>
     <button class="instalar" id="instalarBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -657,6 +659,11 @@ function syncChips() { document.querySelectorAll(".chip").forEach(x => x.setAttr
 function setRead(n, v) {
   const d = dayBy(n);
   if (v) state.read[d.data] = true; else delete state.read[d.data];
+  // Uma vez só: quem marca o primeiro dia sem conta fica sabendo onde o progresso está guardado.
+  if (v && window.tulipConta && !window.tulipConta.logado() && !state.avisoConta) {
+    state.avisoConta = true;
+    toast("Seu progresso fica só neste aparelho. Crie uma conta para não perdê-lo.", 6000);
+  }
   save(); renderList();
   if (n === state.current) renderDoneBtn();
 }
@@ -930,9 +937,9 @@ $("#viewBtn").onclick = () => $("#menu").classList.toggle("show");
 $("#themeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { state.theme = b.dataset.v; save(); applyView(); } };
 $("#sizeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { state.size = +b.dataset.v; save(); applyView(); } };
 
-function toast(msg) {
+function toast(msg, ms = 2600) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), ms);
 }
 
 /* ---------------- Capa do dia ----------------

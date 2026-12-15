@@ -2,7 +2,7 @@
    Enquanto "ativo" for false ou algum campo estiver vazio, o app funciona como antes, só no aparelho.
    Ao preencher ou mudar algo aqui, aumente também VERSAO em sw.js. */
 window.TULIP_CONTA = {
-  ativo: true,        // true mostra "Entrar para guardar seu progresso" (depois de aprovado o aviso de privacidade)
+  ativo: true,        // true mostra "Criar conta para não perder seu progresso" (depois de aprovado o aviso de privacidade)
   // Configuração do projeto "tulip-devocionais" no Firebase (Configurações do projeto > Seus apps).
   // Esses valores identificam o projeto e são públicos por natureza; a proteção dos dados está nas regras do banco.
   firebase: {

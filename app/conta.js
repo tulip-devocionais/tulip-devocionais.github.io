@@ -27,7 +27,8 @@ let aba = "entrar", aviso = "", avisoOk = false, confirmandoSaida = false;
 function botao() {
   const b = $("#contaBtn"), t = $("#contaTxt");
   b.hidden = false;
-  if (!usuario) { t.textContent = "Entrar para guardar seu progresso"; return; }
+  $("#contaSub").hidden = !!usuario;
+  if (!usuario) { t.textContent = "Criar conta para não perder seu progresso"; return; }
   t.textContent = !recebeu ? "Conectando à sua conta…"
     : erroEnvio ? "Não sincronizado: toque para ver"
     : (pendente || enviando) ? (navigator.onLine ? "Sincronizando…" : "Sem internet: sincroniza depois")
@@ -55,7 +56,7 @@ async function enviar() {
   enviando = false; botao();
   if (pendente && !erroEnvio) agendar(500);
 }
-window.tulipConta = { mudou() { if (usuario) agendar(); } };
+window.tulipConta = { mudou() { if (usuario) agendar(); }, logado: () => !!usuario };
 addEventListener("online", () => { if (usuario && (pendente || erroEnvio)) { erroEnvio = false; agendar(300); } });
 addEventListener("pagehide", () => { if (timer) enviar(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && timer) enviar(); });
@@ -63,6 +64,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 /* ---------- Conta ---------- */
 onAuthStateChanged(auth, u => {
   if (pararEscuta) { pararEscuta(); pararEscuta = null; }
+  if (u) try { localStorage.setItem(JA_ENTROU, "1"); } catch (e) {}
   usuario = u; recebeu = false; existe = false; pendente = false; erroEnvio = false;
   ref = u ? doc(db, "leitores", u.uid) : null;
   if (u) {
@@ -106,7 +108,11 @@ function privacidade() {
 }
 
 const aberto = () => $("#contaFundo").classList.contains("show");
-function abrir() { aviso = ""; confirmandoSaida = false; desenhar(); $("#contaFundo").classList.add("show"); }
+// Quem nunca entrou neste aparelho começa em "Criar conta"; quem já entrou, em "Entrar".
+const JA_ENTROU = "tulip-ja-entrou";
+function abrir() {
+  try { if (!usuario) aba = localStorage.getItem(JA_ENTROU) ? "entrar" : "criar"; } catch (e) {}
+  aviso = ""; confirmandoSaida = false; desenhar(); $("#contaFundo").classList.add("show"); }
 function fechar() { $("#contaFundo").classList.remove("show"); }
 
 function desenhar() {
