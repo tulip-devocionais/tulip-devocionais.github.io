@@ -1,0 +1,12 @@
+rules_version = '2';
+// Regras do banco do Tulip Devocionais (Firebase > Firestore Database > Regras).
+// Cada leitor só lê, grava e apaga o próprio documento: leitores/{id da conta}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leitores/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["read", "notes", "hl", "mod", "consentimento", "atualizado"]);
+    }
+  }
+}

@@ -1,6 +1,6 @@
 /* Service worker do Tulip Devocionais: guarda o app no aparelho para funcionar sem internet.
    Ao publicar uma nova versão do conteúdo ou do app, aumente VERSAO. */
-const VERSAO = "tulip-v20";
+const VERSAO = "tulip-v21";
 const FONTES = "tulip-fontes";
 const ARQUIVOS = [
   "./",
@@ -8,6 +8,8 @@ const ARQUIVOS = [
   "dados/devocionais.js",
   "dados/apresentacao.js",
   "dados/versiculos.js",
+  "dados/conta-config.js",
+  "conta.js",
   "manifest.webmanifest",
   "icones/icone-192.png",
   "icones/icone-512.png",
@@ -37,8 +39,9 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Fontes do Google: guardadas na primeira visita e reutilizadas offline
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+  // Fontes do Google e biblioteca do Firebase (endereço com versão fixa): guardadas na primeira visita
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" ||
+      (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/"))) {
     e.respondWith(
       caches.open(FONTES).then(async c => {
         const salvo = await c.match(req);
