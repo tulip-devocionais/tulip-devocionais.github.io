@@ -264,6 +264,10 @@
   .dedicatoria { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 14px; padding: 20px 22px; }
   .dedicatoria p { font-family: Literata, Georgia, serif; font-size: 17px; line-height: 1.75; margin: 0 0 .9em; }
   .dedicatoria .ass { font-family: Literata, Georgia, serif; font-weight: 600; text-align: right; margin: 0; }
+  .ded-tulip { list-style: none; margin: 0 0 1.1em; padding: 0; font-family: Literata, Georgia, serif; font-size: 17px; line-height: 1.5; }
+  .ded-tulip li { display: flex; gap: .3em; align-items: baseline; padding: 4px 0; }
+  .ded-tulip b { flex: none; width: 1.05em; font-size: 28px; line-height: 1.15; font-weight: 600; color: var(--accent); }
+  .ded-nome { font-weight: 600; color: var(--accent); font-size: 1.12em; }
   .dedicatoria.vazia p { font-style: italic; color: var(--muted); margin: 0; font-size: 15.5px; }
   .ini-sec .intro { font-size: 15.5px; line-height: 1.65; margin: 0 0 16px; }
   .tulip { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -1174,6 +1178,12 @@ function trechoSerie() {
   const fimCap = b[4] ? (b[3] || b[1]) : b[1], fimVer = b[4] || b[2];
   return `${a[1]} ${a[2]}.${a[3]} a ${fimCap}.${fimVer}`;
 }
+// Dedicatória: destaca as letras da lista T, U, L, I, P e o nome do aplicativo, sem mudar o texto.
+function dedParagrafo(p) {
+  const ls = p.split("\n"), re = /^([TULIP])( – .+)$/;
+  if (ls.every(l => re.test(l))) return `<ul class="ded-tulip">${ls.map(l => { const m = l.match(re); return `<li><b>${m[1]}</b><span>${esc(m[2])}</span></li>`; }).join("")}</ul>`;
+  return `<p>${ls.map(esc).join("<br>").replace(/TULIP Devocionais/gi, '<strong class="ded-nome">$&</strong>')}</p>`;
+}
 function renderInicio() {
   const next = DAYS.find(d => !isRead(d));
   const lidos = DAYS.filter(isRead).length;
@@ -1200,7 +1210,7 @@ function renderInicio() {
     </section>`;
   const paras = (APRES.dedicatoria || "").trim().split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
   const ded = paras.length
-    ? `<div class="dedicatoria">${paras.map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}<p class="ass">${esc(AUTOR)}</p></div>`
+    ? `<div class="dedicatoria">${paras.map(dedParagrafo).join("")}<p class="ass">${esc(AUTOR)}</p></div>`
     : `<div class="dedicatoria vazia"><p>Em breve, uma palavra do ${esc(AUTOR)}.</p></div>`;
   const t = APRES.tulip;
   const ref = r => {
