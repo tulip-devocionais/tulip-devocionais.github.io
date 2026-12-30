@@ -1,0 +1,51 @@
+# Gera app/dados/planos-biblia.js: a Bíblia inteira, na ordem dos livros, em N dias.
+# Uso: perl ferramentas/gerar-planos-biblia.pl 365 180 > app/dados/planos-biblia.js   (aceita também 90)
+# Os dias são equilibrados pelo tamanho dos capítulos (palavras-por-capitulo.tsv: livro, capítulo, palavras;
+# contagem da King James, em domínio público, usada só como medida). Nenhum dia divide um capítulo nem mistura
+# duas partes, e evita-se juntar livros no mesmo dia. NÃO regerar com outra divisão depois de publicado: o progresso é por número do dia.
+use utf8; use strict; use FindBin; binmode STDOUT, ":utf8"; binmode STDERR, ":utf8";
+my @livros = split /,/, "Gênesis,Êxodo,Levítico,Números,Deuteronômio,Josué,Juízes,Rute,1 Samuel,2 Samuel,1 Reis,2 Reis,1 Crônicas,2 Crônicas,Esdras,Neemias,Ester,Jó,Salmos,Provérbios,Eclesiastes,Cântico dos Cânticos,Isaías,Jeremias,Lamentações,Ezequiel,Daniel,Oseias,Joel,Amós,Obadias,Jonas,Miqueias,Naum,Habacuque,Sofonias,Ageu,Zacarias,Malaquias,Mateus,Marcos,Lucas,João,Atos,Romanos,1 Coríntios,2 Coríntios,Gálatas,Efésios,Filipenses,Colossenses,1 Tessalonicenses,2 Tessalonicenses,1 Timóteo,2 Timóteo,Tito,Filemom,Hebreus,Tiago,1 Pedro,2 Pedro,1 João,2 João,3 João,Judas,Apocalipse";
+my @partes = (["Pentateuco", 1], ["Livros históricos", 6], ["Livros poéticos", 18], ["Profetas maiores", 23], ["Profetas menores", 28],
+  ["Evangelhos", 40], ["Atos dos Apóstolos", 44], ["Cartas de Paulo", 45], ["Hebreus e cartas gerais", 58], ["Apocalipse", 66]);
+my %titulo = (365 => "Bíblia em 12 meses", 180 => "Bíblia em 6 meses", 90 => "Bíblia em 3 meses");
+my @cap; open my $f, "<", "$FindBin::Bin/palavras-por-capitulo.tsv" or die $!;
+while (<$f>) { s/\s+$//; my ($l, $c, $w) = split /\t/; push @cap, { l => $l, c => $c, w => $w } }
+die "capítulos: " . @cap unless @cap == 1189; my $total = 0; $total += $_->{w} for @cap;
+my %ini = map { $_->[1] => 1 } @partes;
+sub gerar {
+  my $N = shift; my $alvo = $total / $N; my $m = @cap;
+  my @ac = (0); push @ac, $ac[-1] + $_->{w} for @cap;
+  # custo mínimo: soma dos quadrados do desvio em relação à média, com pequena multa por mudar de livro no meio do dia
+  my @ant = (0, (9e99) x $m); my @de;
+  for my $d (1 .. $N) {
+    my @cur = (9e99) x ($m + 1);
+    for my $j ($d .. $m) {
+      my $multa = 0;
+      for (my $i = $j - 1; $i >= $d - 1; $i--) {
+        if ($i < $j - 1 && $cap[$i]{l} != $cap[$i + 1]{l}) { last if $ini{ $cap[$i + 1]{l} }; $multa += 0.06 }
+        my $r = ($ac[$j] - $ac[$i]) / $alvo; last if $r > 2.6 && $i < $j - 1;
+        my $v = $ant[$i] + ($r - 1) ** 2 + $multa;
+        if ($v < $cur[$j]) { $cur[$j] = $v; $de[$d][$j] = $i }
+      }
+    }
+    @ant = @cur;
+  }
+  die "sem solução para $N" if $ant[$m] > 1e98;
+  my @dias; my $j = $m;
+  for (my $d = $N; $d; $d--) { my $i = $de[$d][$j]; unshift @dias, [$i, $j - 1]; $j = $i }
+  my (@txt, @ini, @nc, @w);
+  for my $x (@dias) {
+    my @g; for my $c (@cap[$x->[0] .. $x->[1]]) { if (@g && $g[-1][0] == $c->{l}) { $g[-1][2] = $c->{c} } else { push @g, [$c->{l}, $c->{c}, $c->{c}] } }
+    push @txt, join "; ", map { "$livros[$_->[0]-1] $_->[1]" . ($_->[2] > $_->[1] ? "–$_->[2]" : "") } @g;
+    push @nc, $x->[1] - $x->[0] + 1; push @w, $ac[$x->[1] + 1] - $ac[$x->[0]];
+    push @ini, scalar @txt if $ini{ $cap[$x->[0]]{l} } && $cap[$x->[0]]{c} == 1;
+  }
+  my @s = sort { $a <=> $b } @w; my @c = sort { $a <=> $b } @nc; my %h; $h{$_}++ for @nc;
+  printf STDERR "%d dias: capítulos por dia média %.1f (%d a %d), 90%% dos dias com %d a %d; palavras média %d, 90%% entre %d e %d, máx %d; minutos a 200/min: média %.0f, máx %.0f\n",
+    $N, $m / $N, $c[0], $c[-1], $c[$N * .05], $c[$N * .95], $alvo, $s[$N * .05], $s[$N * .95], $s[-1], $alvo / 200, $s[-1] / 200;
+  my $media = int($m / $N + .5);
+  return "{\n  id: \"biblia-$N\",\n  titulo: \"$titulo{$N}\",\n  resumo: \"A Bíblia inteira em $N dias, na ordem dos livros, de Gênesis a Apocalipse. Em média, $media capítulos por dia.\",\n  partes: [\n"
+    . join(",\n", map { "    { nome: \"$partes[$_][0]\", inicio: $ini[$_] }" } 0 .. $#partes) . "\n  ],\n  dias: [\n" . join(",\n", map { "    { l: \"$_\" }" } @txt) . "\n  ]\n}";
+}
+my @p = map { gerar($_) } @ARGV;
+print "/* Gerado por ferramentas/gerar-planos-biblia.pl. Mesmo formato de planos.js.\n   Não mudar o id nem a divisão dos dias depois de publicado: o progresso do leitor é salvo pelo número do dia. */\nwindow.PLANOS.push(\n" . join(",\n", @p) . "\n);\n";

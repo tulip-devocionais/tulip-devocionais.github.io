@@ -475,6 +475,7 @@
 <script src="dados/devocionais.js"></script>
 <script src="dados/apresentacao.js"></script>
 <script src="dados/planos.js"></script>
+<script src="dados/planos-biblia.js"></script>
 <script src="dados/versiculos.js"></script>
 <script src="dados/conta-config.js"></script>
 <script>
@@ -1286,11 +1287,11 @@ function abaInicio() {
   const atalho = (alvo, titulo, sub, feitos, total) => `
       <button class="atalho" data-aba="${alvo}">
         <b>${titulo}</b><span>${sub}</span>
-        <i class="serie-prog"><i style="width:${total ? feitos / total * 100 : 0}%"></i></i>
-        <small>${feitos ? `${feitos} de ${total} dias lidos` : "Ainda não iniciado"}</small>
+        ${total ? `<i class="serie-prog"><i style="width:${feitos / total * 100}%"></i></i>` : ""}
+        <small>${!feitos ? "Ainda não iniciado" : total ? `${feitos} de ${total} dias lidos` : feitos === 1 ? "1 dia lido" : `${feitos} dias lidos`}</small>
       </button>`;
-  // No atalho dos planos aparece o plano com a leitura mais adiantada
-  const plano = [...PLANOS].sort((a, b) => plLidos(b) - plLidos(a))[0];
+  // O atalho dos planos soma os dias lidos em todos eles: nenhum plano específico aparece no Início
+  const diasPlanos = PLANOS.reduce((s, p) => s + plLidos(p), 0);
   const paras = (APRES.dedicatoria || "").trim().split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
   const ded = paras.length
     ? `<div class="dedicatoria">${paras.map(dedParagrafo).join("")}<p class="ass">${esc(AUTOR)}</p></div>`
@@ -1322,7 +1323,7 @@ function abaInicio() {
     </div>
     <div class="atalhos">
       ${atalho("series", "Séries de estudos", "Devocionais em livros da Bíblia", DAYS.filter(isRead).length, TOTAL)}
-      ${plano ? atalho("planos", "Planos de leitura", "Leia a Bíblia no seu ritmo", plLidos(plano), plano.dias.length) : ""}
+      ${PLANOS.length ? atalho("planos", "Planos de leitura", "Leia a Bíblia no seu ritmo", diasPlanos) : ""}
     </div>
     <div id="iniConta"></div>
     <section class="ini-sec" aria-labelledby="dedTit"><h2 id="dedTit">Dedicatória</h2>${ded}</section>
@@ -1403,7 +1404,7 @@ function telaPlanos() {
       <div class="serie-card">
         <div class="serie-cab"><h3>${esc(p.titulo)}</h3></div>
         <p class="serie-desc">${esc(p.resumo)}</p>
-        <p class="serie-meta">${t} dias · ${p.partes.length} partes · Plano do ${esc(p.autor)}</p>
+        <p class="serie-meta">${t} dias · ${p.partes.length} partes${p.autor ? ` · Plano do ${esc(p.autor)}` : ""}</p>
         <div class="serie-prog"><i style="width:${n / t * 100}%"></i></div>
         <p class="serie-meta">${n ? `${n} de ${t} dias lidos` : "Nenhum dia lido ainda"}</p>
         <div class="ini-acoes">
