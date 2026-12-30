@@ -1321,8 +1321,8 @@ function abaInicio() {
       <p>Devocionais do ${esc(AUTOR)}</p>
     </div>
     <div class="atalhos">
-      ${atalho("series", "Séries de estudos", `Devocionais em ${esc(SERIE.titulo)}`, DAYS.filter(isRead).length, TOTAL)}
-      ${plano ? atalho("planos", "Planos de leitura", esc(plano.titulo), plLidos(plano), plano.dias.length) : ""}
+      ${atalho("series", "Séries de estudos", "Devocionais em livros da Bíblia", DAYS.filter(isRead).length, TOTAL)}
+      ${plano ? atalho("planos", "Planos de leitura", "Leia a Bíblia no seu ritmo", plLidos(plano), plano.dias.length) : ""}
     </div>
     <div id="iniConta"></div>
     <section class="ini-sec" aria-labelledby="dedTit"><h2 id="dedTit">Dedicatória</h2>${ded}</section>
