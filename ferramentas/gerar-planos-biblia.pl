@@ -12,7 +12,8 @@ my @planos = (
   ["biblia-180", 180, "Bíblia em 6 meses", "A Bíblia inteira", "de Gênesis a Apocalipse", 1, 66],
   ["biblia-270", 270, "Bíblia em 9 meses", "A Bíblia inteira", "de Gênesis a Apocalipse", 1, 66],
   ["biblia-365", 365, "Bíblia em 12 meses", "A Bíblia inteira", "de Gênesis a Apocalipse", 1, 66],
-  ["velho-testamento-90", 90, "Velho Testamento em 3 meses", "O Velho Testamento", "de Gênesis a Malaquias", 1, 39],
+  ["velho-testamento-1-90", 90, "Velho Testamento 1: Lei e História", "Primeira etapa do Velho Testamento", "de Gênesis a Ester", 1, 17],
+  ["velho-testamento-2-90", 90, "Velho Testamento 2: Poesia e Profetas", "Segunda etapa do Velho Testamento", "de Jó a Malaquias", 18, 39],
   ["novo-testamento-90", 90, "Novo Testamento em 3 meses", "O Novo Testamento", "de Mateus a Apocalipse", 40, 66],
 );
 my @tudo; open my $f, "<", "$FindBin::Bin/palavras-por-capitulo.tsv" or die $!;
