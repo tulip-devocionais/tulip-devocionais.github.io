@@ -213,6 +213,8 @@ $final = foreach ($d in $ordered) {
 #   tipo "trocar" (padrão): troca 'de' por 'para'
 #   tipo "separar": divide o parágrafo em dois, começando o segundo em 'de'
 #   tipo "titulo": 'de', no início do parágrafo, vira subtítulo
+#   tipo "paragrafo": troca o parágrafo inteiro 'de' por 'para', com o negrito em 'b'
+#   tipo "remover": retira o parágrafo inteiro 'de'
 #   campo (ex.: "dataTexto"): troca 'de' por 'para' num campo do cabeçalho
 $errataArq = Join-Path $PSScriptRoot "errata.json"
 if ((Test-Path $errataArq) -and -not $SemErrata) {
@@ -251,13 +253,25 @@ if ((Test-Path $errataArq) -and -not $SemErrata) {
     $lista = New-Object System.Collections.ArrayList
     foreach ($x in $d.blocos) { [void]$lista.Add($x) }
 
-    if ($tipo -eq "trocar") {
+    if ($tipo -in "paragrafo", "remover") {
+      if ($b.t -ne "p" -or $b.x -cne $e.de) { throw "Errata (ponto $($e.ponto)): '$tipo' precisa do texto de um parágrafo inteiro." }
+      if ($tipo -eq "remover") { $lista.RemoveAt($bi) }
+      else {
+        $b.x = $e.para; $b.Remove("b"); $b.Remove("forte")
+        if (@($e.b).Count) { $b.b = @($e.b | ForEach-Object { , @([int]$_[0], [int]$_[1]) }) }
+      }
+    }
+    elseif ($tipo -eq "trocar") {
       $fim = $idx + $e.de.Length; $delta = $e.para.Length - $e.de.Length
       $b.x = $b.x.Substring(0, $idx) + $e.para + $b.x.Substring($fim)
+      # Final igual em "de" e "para": negrito que começa dentro da troca acompanha essa parte
+      $ig = 0
+      while ($ig -lt $e.de.Length -and $ig -lt $e.para.Length -and $e.de[$e.de.Length - 1 - $ig] -ceq $e.para[$e.para.Length - 1 - $ig]) { $ig++ }
       if ($b.Contains("b")) {
         $b.b = @($b.b | ForEach-Object {
           $s = $_[0]; $t = $_[1]
           if ($s -ge $fim) { $s += $delta }
+          elseif ($s -gt $idx -and $t -gt $fim) { $s = [math]::Max($s, $fim - $ig) + $delta }
           if ($t -ge $fim) { $t += $delta }
           , @($s, $t)
         })

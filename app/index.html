@@ -473,6 +473,7 @@
 </div>
 
 <script src="dados/devocionais.js"></script>
+<script src="dados/grifos-revisao-4.js"></script>
 <script src="dados/apresentacao.js"></script>
 <script src="dados/planos.js"></script>
 <script src="dados/planos-biblia.js"></script>
@@ -517,6 +518,32 @@ function retrato() {
       if (v && !(Array.isArray(v) && !v.length)) r[p + ":" + k] = JSON.stringify(v);
   return r;
 }
+/* Revisão 4 do texto (30/12/2026): grifos antigos guardam posições no texto anterior. Cada um é
+   reposicionado uma vez e recebe v: 2; o que cobria só texto retirado sai. Só vale com o texto novo carregado. */
+const REV4 = window.GRIFOS_REV4 && DAYS[0]?.blocos[0]?.x.startsWith("Começamos aqui") ? window.GRIFOS_REV4 : null;
+function grifoRev4(h, m) {
+  if (h.v === 2) return h;
+  const n = { ...h, v: 2 };
+  if (!m) return n;
+  if (m.d?.includes(h.p)) return null;
+  for (const [ini, fim, tam] of m.e?.[h.p] || []) {
+    const dif = tam - (fim - ini);
+    if (h.s >= fim) n.s += dif; else if (h.s > ini || (h.s === ini && fim > ini)) n.s += fim - h.s + dif;
+    if (h.e >= fim && h.e > ini) n.e += dif; else if (h.e > ini) n.e -= h.e - ini;
+  }
+  n.p -= (m.d || []).filter(x => x < h.p).length;
+  return n.e > n.s ? n : null;
+}
+function migrarGrifos(hl) {
+  if (!REV4) return hl;
+  for (const k of Object.keys(hl || {})) {
+    if (!Array.isArray(hl[k])) continue;
+    const l = hl[k].map(h => grifoRev4(h, REV4[k])).filter(Boolean);
+    if (l.length) hl[k] = l; else delete hl[k];
+  }
+  return hl;
+}
+migrarGrifos(state.hl);
 let ultimoRetrato = retrato();
 function save() {
   const agora = retrato(), t = Date.now();
@@ -529,6 +556,7 @@ function save() {
 }
 // Junta os dados da nuvem com os deste aparelho. Devolve true se este aparelho tem algo que a nuvem não tem.
 function juntarNuvem(nuvem) {
+  nuvem = { ...nuvem, hl: migrarGrifos({ ...nuvem.hl }) };
   const remoto = {}, rmod = nuvem.mod || {};
   for (const [p, campo] of Object.entries(SINC))
     for (const [k, v] of Object.entries(nuvem[campo] || {}))
@@ -925,7 +953,7 @@ pop.querySelectorAll(".swatch").forEach(b => b.addEventListener("click", () => {
       if (h.s < s) kept.push({ ...h, e: s });
       if (h.e > e) kept.push({ ...h, s: e });
     });
-    kept.push({ p, s, e, c: b.dataset.c });
+    kept.push({ p, s, e, c: b.dataset.c, ...(REV4 && { v: 2 }) });
     state.hl[d.data] = kept; save();
     getSelection().removeAllRanges();
     repaintParagraph(p);
