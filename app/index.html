@@ -611,7 +611,7 @@ const app = $("#app");
 const dayBy = n => DAYS[n - 1];
 const isRead = d => !!state.read[d.data];
 
-$("#autoria").textContent = `Série ${SERIE.titulo} · ${TOTAL} devocionais · ${AUTOR}`;
+$("#autoria").textContent = `Série ${SERIE.titulo} · ${TOTAL} devocionais`;
 
 /* ---------------- Link para a Bíblia (YouVersion / bible.com) ----------------
    Tradução escolhida: ARA (Almeida Revista e Atualizada), código 1608 no bible.com.
@@ -1047,7 +1047,7 @@ function toast(msg, ms = 2600) {
 }
 
 /* ---------------- Capa do dia ----------------
-   Imagem para compartilhar: logo, nome do app, dia, título, versículo-chave (ou texto base e tema) e autor.
+   Imagem para compartilhar: logo, nome do app, dia, título, versículo-chave (ou texto base e tema).
    O versículo vem de dados/versiculos.js: citação do próprio autor ou texto aprovado por ele. */
 const CAPA = {
   post:  { w: 1080, h: 1350 },
@@ -1208,11 +1208,8 @@ async function desenharCapa(d, formato) {
   }
   }
 
-  // Rodapé: autor e posição na pregação
+  // Rodapé: posição na pregação (o nome do autor fica só no fim das devocionais e na dedicatória)
   const base = h - (story ? 200 : 120);
-  ctx.font = '400 34px Literata, Georgia, serif';
-  ctx.fillStyle = "rgba(246,243,237,0.85)";
-  ctx.fillText(AUTOR, m, base);
   ctx.font = '500 28px Inter, system-ui, sans-serif';
   ctx.fillStyle = "rgba(246,243,237,0.6)";
   ctx.fillText(`${d.seriePos}ª de ${d.serieTotal} devocionais desta pregação`, m, base + 50);
@@ -1323,7 +1320,7 @@ function abaInicio() {
   const paras = (APRES.dedicatoria || "").trim().split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
   const ded = paras.length
     ? `<div class="dedicatoria">${paras.map(dedParagrafo).join("")}<p class="ass">${esc(AUTOR)}</p></div>`
-    : `<div class="dedicatoria vazia"><p>Em breve, uma palavra do ${esc(AUTOR)}.</p></div>`;
+    : `<div class="dedicatoria vazia"><p>Em breve, a dedicatória.</p></div>`;
   const t = APRES.tulip;
   const ref = r => {
     const url = linkBiblia(r);
@@ -1347,7 +1344,6 @@ function abaInicio() {
     <div class="ini-topo">
       <img src="icones/logo-1024.png" alt="">
       <h1>Tulip <span>Devocionais</span></h1>
-      <p>Devocionais do ${esc(AUTOR)}</p>
     </div>
     <div class="atalhos">
       ${atalho("series", "Séries de estudos", "Devocionais em livros da Bíblia", DAYS.filter(isRead).length, TOTAL)}
@@ -1359,7 +1355,7 @@ function abaInicio() {
 }
 function abaSeries() {
   return `
-    <div class="aba-topo"><h1>Séries de estudos</h1><p>Devocionais do ${esc(AUTOR)} a partir de suas pregações em livros da Bíblia.</p></div>
+    <div class="aba-topo"><h1>Séries de estudos</h1><p>Devocionais a partir de pregações em livros da Bíblia.</p></div>
     ${cartaoSerie()}`;
 }
 
@@ -1432,7 +1428,7 @@ function telaPlanos() {
       <div class="serie-card">
         <div class="serie-cab"><h3>${esc(p.titulo)}</h3></div>
         <p class="serie-desc">${esc(p.resumo)}</p>
-        <p class="serie-meta">${t} dias · ${p.partes.length} partes${p.autor ? ` · Plano do ${esc(p.autor)}` : ""}</p>
+        <p class="serie-meta">${t} dias · ${p.partes.length} partes</p>
         <div class="serie-prog"><i style="width:${n / t * 100}%"></i></div>
         <p class="serie-meta">${n ? `${n} de ${t} dias lidos` : "Nenhum dia lido ainda"}</p>
         <div class="ini-acoes">
