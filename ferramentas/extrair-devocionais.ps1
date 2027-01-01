@@ -10,7 +10,7 @@
 
   O texto do autor não é reescrito: apenas as quebras de linha do PDF são
   unidas em parágrafos e os cabeçalhos (texto base, tema, data) são separados.
-  As únicas alterações de texto são as correções aprovadas em ferramentas/errata.json.
+  As únicas alterações de texto são as correções aprovadas em ferramentas/errata.json e errata-revisao-5.json.
 #>
 param(
   [string[]]$Pdf = @((Join-Path $PSScriptRoot "..\Devocionais.pdf"), (Join-Path $PSScriptRoot "..\Devocionais em Filipenses.pdf"), (Join-Path $PSScriptRoot "..\Devocionais 81 a 90.pdf")),
@@ -304,6 +304,26 @@ if ((Test-Path $errataArq) -and -not $SemErrata) {
     $aplicadas++
   }
   "Errata: $aplicadas correções aplicadas."
+}
+
+# --- 5. Aplica o texto aprovado da revisão 5 (ferramentas/errata-revisao-5.json) ---
+# Traz tema e blocos completos de cada devocional. 'antes' confere que o texto de partida é o mesmo que foi revisado.
+$rev5Arq = Join-Path $PSScriptRoot "errata-revisao-5.json"
+if ((Test-Path $rev5Arq) -and -not $SemErrata) {
+  $sha = [Security.Cryptography.SHA1]::Create(); $n5 = 0
+  foreach ($r in ([IO.File]::ReadAllText($rev5Arq, [Text.Encoding]::UTF8) | ConvertFrom-Json).dias) {
+    $d = $final | Where-Object { $_.data -eq $r.data } | Select-Object -First 1
+    if (-not $d) { throw "Revisão 5: devocional de $($r.data) não encontrada." }
+    $txt = (@($d.blocos | ForEach-Object { $_.x }) -join "`n")
+    $h = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($txt)) | ForEach-Object { $_.ToString("x2") })
+    if ($h -ne $r.antes) { throw "Revisão 5: o texto de partida de $($r.data) mudou desde a revisão." }
+    $d.tema = $r.tema
+    $d.blocos = @($r.blocos | ForEach-Object {
+      if ($_.t -eq "h") { [ordered]@{ t = "h"; x = $_.x; secao = [bool]$_.secao } } else { [ordered]@{ t = "p"; x = $_.x } }
+    })
+    $n5++
+  }
+  "Revisão 5: $n5 devocionais."
 }
 
 $json = ConvertTo-Json @($final) -Depth 8 -Compress
