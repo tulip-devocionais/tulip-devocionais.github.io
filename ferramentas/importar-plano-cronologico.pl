@@ -1,6 +1,6 @@
 # Gera app/dados/planos.js a partir da planilha "Leituras 365 dias" + "Harmonia dos Evangelhos".
 # Uso (Git Bash): unzip -d PASTA planilha.xlsx ; perl ferramentas/importar-plano-cronologico.pl PASTA > app/dados/planos.js
-# Leituras, temas, partes e observações são copiados como estão na planilha.
+# Leituras, temas e partes são copiados como estão na planilha. As observações ficam de fora (pedido do Bruno, 02/01/2027).
 use utf8; use strict; binmode STDOUT, ":utf8"; undef $/;
 my $dir = shift;
 sub ler { open my $f, "<:utf8", "$dir/$_[0]" or die "$_[0]: $!"; my $x = <$f>; $x }
@@ -30,9 +30,9 @@ for my $r (folha(1)) {
   if (my $e = $etapas{$n}) {
     die "dia $n: harmonia diferente\n[$r->{D}]\n[" . join("|", map { $_->{D} } @$e) . "]\n" unless join("\n", map { $_->{D} } @$e) eq $r->{D};
     push @dias, "{ t: " . js($r->{E}) . ", e: [\n" . join(",\n", map {
-      "      { l: " . js($_->{D}) . ", t: " . js($_->{E}) . ($_->{F} ? ", o: " . js($_->{F}) : "") . " }" } @$e) . "] }";
+      "      { l: " . js($_->{D}) . ", t: " . js($_->{E}) . " }" } @$e) . "] }";
   } else {
-    push @dias, "{ l: " . js($r->{D}) . ($r->{H} ? ", o: " . js($r->{H}) : "") . " }";
+    push @dias, "{ l: " . js($r->{D}) . " }";
   }
 }
 die "faltam dias: $n" unless $n == 365;
