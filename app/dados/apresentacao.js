@@ -2,39 +2,29 @@
    Para publicar uma alteração aqui, aumente também VERSAO em sw.js. */
 window.APRESENTACAO = {
 
-  /* Dedicatória do Pr. Eliezer: escrita por ele e recebida em 17/12/2026.
+  /* Dedicatória do Pr. Eliezer: escrita por ele e recebida em 17/12/2026; revisada por ele em 01/01/2027.
      O texto é dele: não alterar. Cada linha em branco separa um parágrafo.
-     O app destaca sozinho as letras da lista (T, U, L, I, P) e o nome "TULIP Devocionais". */
+     O app destaca sozinho o nome "TULIP Devocionais". */
   dedicatoria: `
-Ao meu Senhor e Salvador Jesus Cristo. O que seria de mim sem a sua presença? Sou grato por sua graça, por seu amor e por cuidar de mim em cada momento da minha vida.
+Ao meu Senhor e Salvador, Jesus Cristo. O que seria de mim sem a Sua presença? Sou eternamente grato por Sua graça, por Seu amor e por Seu cuidado em cada momento da minha vida. Em meio às alegrias e às dificuldades, tenho experimentado Sua bondade e fidelidade. Tudo o que sou e tudo o que tenho devo a Ele. A Ele seja toda a glória!
 
-À minha amada Cristina, com quem tenho compartilhado tantas alegrias e também momentos difíceis. Quantas experiências vivemos juntos! A alegria de constituirmos nossa família, os momentos difíceis com o diagnóstico da minha doença de Parkinson.
+À minha amada esposa Cristina, com quem tenho compartilhado tantas alegrias e dificuldades. Como é precioso vê-la cumprir, com tanto amor, a promessa que fez quando nos casamos: estar comigo na saúde e na doença. Agradeço a Deus pelo privilégio de caminhar ao seu lado.
 
-Ela sempre tem estado ao meu lado nas consultas, nos tratamentos, na cirurgia e nas limitações do dia a dia. Como é precioso ver ela cumprir, com tanto amor, aquela promessa que fez quando nos casamos: estar comigo na saúde e na doença. Dificilmente me verão sem a presença da minha amada esposa. Agradeço a Deus pelo privilégio de caminhar ao seu lado.
+Aos meus queridos filhos, genro, neto, mãe, irmãos, sogra e cunhados, por todo o amor e cuidado. Sou grato a Deus por usar nossas aflições para nos aproximar dEle e uns dos outros.
 
-Aos meus queridos filhos, genro e neto pelo carinho, pelo cuidado e por tudo o que temos aprendido juntos. Como é maravilhoso perceber que Deus tem usado nossas aflições para nos aproximar dele e uns dos outros.
+Aos queridos irmãos da Quinta Igreja Presbiteriana de Suzano, pelo carinho, pelas orações e pelo apoio ao longo destes 27 anos de serviço como presbítero, seminarista e, agora, pastor desta igreja. Todas estas devocionais nasceram das mensagens ali ministradas.
 
-À minha querida mãe, aos meus irmãos, à minha sogra e aos meus cunhados, por todo o amor, carinho e cuidado. Sou grato a Deus pela alegria de ter vocês em minha vida.
+Aos amigos e diretores da empresa onde trabalho há 37 anos, pela amizade, compreensão e apoio.
 
-Aos meus queridos irmãos da Quinta Igreja Presbiteriana de Suzano, por todo o carinho, pelas orações e pelo apoio que sempre tenho recebido.
+À minha médica, Dra. Sara Casagrande, e à equipe da Clínica Dommo, pelo cuidado e pelos avanços no tratamento da minha doença.
 
-Aos amigos e diretores da empresa que faz parte da minha história há 36 anos, pela amizade, pela confiança e, especialmente, pela compreensão e pelo apoio que tenho recebido ao longo da minha caminhada com a doença de Parkinson.
+Dedico também estas mensagens àqueles que, assim como eu, convivem com a doença de Parkinson e aos seus familiares.
 
-Dedico também este devocional àqueles que, assim como eu, convivem com a doença de Parkinson e aos seus familiares.
+Quando soube que a tulipa vermelha era o símbolo da doença de Parkinson, logo me lembrei das doutrinas da graça, representadas pelo acróstico TULIP, em inglês. Que maravilhosa associação! A mesma flor que me faz lembrar da minha enfermidade também me faz recordar a tão grande salvação que Deus, por Sua infinita graça, me concedeu.
 
-Quando soube que a tulipa vermelha era o símbolo da doença de Parkinson, logo me lembrei das doutrinas da graça, conhecidas também como os cinco pontos do calvinismo e representadas pelo acróstico TULIP, em inglês:
+Assim nasceu o nome TULIP Devocionais, que expressa duas realidades da minha vida: a convivência com a doença de Parkinson e a certeza de que sou sustentado pela graça de Deus.
 
-T – Depravação Total (Total Depravity)
-U – Eleição Incondicional (Unconditional Election)
-L – Expiação Limitada (Limited Atonement)
-I – Graça Irresistível (Irresistible Grace)
-P – Perseverança dos Santos (Perseverance of the Saints)
-
-Veja como é maravilhoso: a mesma flor que me faz lembrar da minha enfermidade também me faz recordar a tão grande salvação que Deus, por sua infinita graça, me concedeu.
-
-Foi dessa associação que surgiu o nome TULIP Devocionais. Ele reúne duas realidades presentes em minha vida: a convivência com a doença de Parkinson e a certeza de que sou sustentado pela graça de Deus. Mais do que fazer referência à minha enfermidade, esse nome expressa aquilo que desejo compartilhar por meio destas mensagens: a graça de Deus, que nos salva, nos sustenta e nos dá esperança, mesmo em meio às aflições.
-
-Meu desejo é que você encontre nestas mensagens o mesmo consolo, esperança e alegria que tenho encontrado na Palavra de Deus ao longo da minha caminhada com Cristo.
+Meu desejo é que você encontre nestas mensagens o mesmo consolo, esperança e alegria que tenho encontrado na Palavra de Deus.
 
 A Deus seja toda a glória!
 `,
